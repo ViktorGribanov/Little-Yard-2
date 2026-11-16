@@ -1,0 +1,109 @@
+---
+// Страница 404. Astro собирает её в dist/404.html, а Cloudflare Pages отдаёт
+// этот файл на любой несуществующий адрес — со статусом 404.
+//
+// Фон: /images/404.webp — аэросъёмка участка. Сейчас там копия map.webp;
+// когда появится своя картинка, достаточно заменить файл с тем же именем.
+---
+
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Страница не найдена — Little Yard</title>
+  </head>
+  <body class="notfound-page">
+    <img class="notfound-bg" src="/images/404.webp" alt="" aria-hidden="true" />
+    <div class="notfound-scrim" aria-hidden="true"></div>
+
+    <main class="notfound-center">
+      <p class="notfound-brand">Little&nbsp;Yard</p>
+      <h1 class="notfound-title">Кажется, здесь ничего нет</h1>
+      <p class="notfound-text">Возможно, ссылка устарела или такой страницы больше нет.</p>
+      <a class="btn btn-primary notfound-cta" href="/">На главную</a>
+    </main>
+  </body>
+</html>
+
+<style is:global>
+  @import '../styles/global.css';
+
+  .notfound-page {
+    margin: 0;
+    min-height: 100vh;
+    min-height: 100dvh;
+    background: var(--bg);
+    overflow: hidden;
+  }
+
+  .notfound-bg {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    z-index: 0;
+  }
+
+  /* Затемнение под текст: сверху и снизу сильнее, в середине мягче —
+     так текст читается, но снимок остаётся виден. */
+  .notfound-scrim {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    background:
+      radial-gradient(120% 90% at 50% 50%, rgba(20, 14, 8, 0.30) 0%, rgba(20, 14, 8, 0.55) 55%, rgba(20, 14, 8, 0.72) 100%),
+      linear-gradient(to bottom, rgba(20, 14, 8, 0.55), rgba(20, 14, 8, 0.35) 45%, rgba(20, 14, 8, 0.65));
+  }
+
+  .notfound-center {
+    position: relative;
+    z-index: 2;
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: clamp(1.5rem, 5vw, 3rem);
+    color: #fff;
+    gap: clamp(0.9rem, 2vw, 1.3rem);
+  }
+
+  .notfound-brand {
+    margin: 0;
+    font-size: 0.95rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    opacity: 0.85;
+  }
+
+  .notfound-title {
+    margin: 0;
+    font-size: clamp(2rem, 6vw, 3.6rem);
+    font-weight: 300;
+    letter-spacing: -0.02em;
+    line-height: 1.08;
+    text-wrap: balance;
+    text-shadow: 0 2px 18px rgba(0, 0, 0, 0.45);
+    max-width: 18ch;
+  }
+
+  .notfound-text {
+    margin: 0;
+    max-width: 42ch;
+    font-size: clamp(1rem, 1.6vw, 1.15rem);
+    color: rgba(255, 255, 255, 0.9);
+    text-shadow: 0 1px 10px rgba(0, 0, 0, 0.5);
+  }
+
+  .notfound-cta {
+    margin-block-start: clamp(0.5rem, 2vw, 1rem);
+    border-radius: 999px;
+    padding-inline: 1.8em;
+  }
+</style>

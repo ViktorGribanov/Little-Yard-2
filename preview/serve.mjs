@@ -287,6 +287,9 @@ const MIME = {
   '.js': 'text/javascript; charset=utf-8',
   '.mjs': 'text/javascript; charset=utf-8',
   '.json': 'application/json; charset=utf-8',
+  '.yml': 'text/yaml; charset=utf-8',
+  '.yaml': 'text/yaml; charset=utf-8',
+  '.toml': 'text/plain; charset=utf-8',
   '.svg': 'image/svg+xml',
   '.png': 'image/png',
   '.jpg': 'image/jpeg',
@@ -327,7 +330,16 @@ function serveStatic(req, res, urlPath) {
     return send(res, 403, 'text/plain; charset=utf-8', 'Forbidden');
   }
   fs.stat(abs, (err, st) => {
-    if (err) return send(res, 404, 'text/plain; charset=utf-8', 'Not found: ' + rel);
+    if (err) {
+      // Если в корне есть 404.html — отдаём его, как это делает Cloudflare Pages.
+      const custom404 = path.join(root, '404.html');
+      if (fs.existsSync(custom404)) {
+        res.writeHead(404, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' });
+        fs.createReadStream(custom404).pipe(res);
+        return;
+      }
+      return send(res, 404, 'text/plain; charset=utf-8', 'Not found: ' + rel);
+    }
     if (st.isDirectory()) {
       const index = path.join(abs, 'index.html');
       if (fs.existsSync(index)) return serveStatic(req, res, urlPath.replace(/\/?$/, '/') + 'index.html');
@@ -354,7 +366,12 @@ const server = http.createServer((req, res) => {
     return send(res, 405, 'text/plain; charset=utf-8', 'Method not allowed');
   }
   if (p === '/' || p === '') {
-    res.writeHead(302, { Location: '/prototype/index.html' });
+    // A built site has index.html at the root; the prototype folder does not,
+    // so pick whichever entry point this root actually has.
+    const target = fs.existsSync(path.join(root, 'index.html'))
+      ? '/index.html'
+      : '/prototype/index.html';
+    res.writeHead(302, { Location: target });
     return res.end();
   }
   const blob = p.match(/^\/_blob\/([a-f0-9]{16,})$/);

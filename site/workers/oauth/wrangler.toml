@@ -1,0 +1,7 @@
+name = "little-yard-oauth"
+main = "index.js"
+compatibility_date = "2026-11-01"
+
+# Секреты задаются отдельно, не в этом файле:
+#   npx wrangler secret put GITHUB_CLIENT_ID
+#   npx wrangler secret put GITHUB_CLIENT_SECRET

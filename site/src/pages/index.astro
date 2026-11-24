@@ -51,8 +51,12 @@ const weekdayPrice = (value) =>
         class="reveal"
         data-reveal
         src={hero.photo}
+        srcset="/images/hero-900.webp 900w, /images/hero.webp 1600w"
+        sizes="100vw"
         alt={hero.photoAlt}
         loading="eager"
+        fetchpriority="high"
+        decoding="async"
         width="1600"
         height="900"
       />
@@ -88,7 +92,16 @@ const weekdayPrice = (value) =>
       <div class="intro-mosaic reveal" data-reveal aria-label="Четыре дома на участке">
         {bookable.map((house) => (
           <div class="m-item">
-            <img src={house.photo} alt={house.name} loading="lazy" />
+            <img
+          src={house.photo}
+          srcset={`${house.photo.replace('.webp', '-360.webp')} 360w, ${house.photo} 720w`}
+          sizes="(max-width: 700px) 92vw, 340px"
+          alt={house.name}
+          loading="lazy"
+          decoding="async"
+          width="720"
+          height="720"
+        />
             <span>{house.name}</span>
           </div>
         ))}
@@ -111,6 +124,9 @@ const weekdayPrice = (value) =>
                 alt={house.photoAlt}
                 style="width:100%;height:100%;object-fit:cover;object-position:center"
                 loading="lazy"
+                decoding="async"
+                width="720"
+                height="720"
               />
             </div>
             <div class="house-body">
@@ -178,7 +194,7 @@ const weekdayPrice = (value) =>
           </div>
         </div>
         <figure class="territory-photo reveal" data-reveal>
-          <img src={territory.photo} alt={territory.photoAlt} loading="lazy" />
+          <img src={territory.photo} alt={territory.photoAlt} loading="lazy" decoding="async" width="900" height="900" />
         </figure>
       </div>
     </div>
@@ -201,7 +217,7 @@ const weekdayPrice = (value) =>
           </div>
         </div>
         <figure class="territory-photo reveal" data-reveal>
-          <img src={kids.photo} alt={kids.photoAlt} loading="lazy" />
+          <img src={kids.photo} alt={kids.photoAlt} loading="lazy" decoding="async" width="900" height="900" />
         </figure>
       </div>
     </div>
@@ -214,7 +230,7 @@ const weekdayPrice = (value) =>
       <p class="lede">{map.lede}</p>
 
       <div class="map-wrap" id="mapWrap">
-        <img class="map-photo" src={map.photo} alt={map.photoAlt} loading="lazy" />
+        <img class="map-photo" src={map.photo} alt={map.photoAlt} loading="lazy" decoding="async" width="1400" height="787" />
         <div class="map-tone" aria-hidden="true"></div>
 
         {map.pins.map((pin) => (

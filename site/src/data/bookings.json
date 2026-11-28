@@ -15,6 +15,22 @@
       "pet": true,
       "managerNote": "",
       "comment": ""
+    },
+    {
+      "id": "LY-20261128-86801",
+      "house": "house-3",
+      "checkin": "2026-12-18",
+      "checkout": "2026-12-30",
+      "name": "Alex",
+      "phone": "+7 (777) 777-77-77",
+      "comment": "Привет",
+      "pet": true,
+      "guests": null,
+      "status": "new",
+      "source": "site",
+      "createdAt": "2026-11-28T10:13:39.751Z",
+      "managerNote": "",
+      "telegramStatus": "отправлено"
     }
   ]
 }

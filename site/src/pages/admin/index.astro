@@ -13,7 +13,13 @@
     <title>Little Yard — админка</title>
   </head>
   <body>
-    <script is:inline src="https://unpkg.com/decap-cms@^3.6.0/dist/decap-cms.js"></script>
+    <!--
+      Decap CMS лежит на своём домене и версия зафиксирована (3.17.3).
+      Раньше файл брался с unpkg по диапазону ^3.6.0, и CDN однажды отдал 3.19.0,
+      где изменился протокол входа — админка перестала пускать. Своя копия
+      исключает и скачки версий, и зависимость от сторонней сети.
+    -->
+    <script is:inline src="/admin/decap-cms.js"></script>
 
     <!--
       Мост авторизации. Окно /oauth/callback кладёт токен в localStorage этого же

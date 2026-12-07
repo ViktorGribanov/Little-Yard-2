@@ -105,7 +105,7 @@ function bookingDevApi() {
 }
 
 export default defineConfig({
-  site: process.env.SITE_URL || 'https://little-yard-site.pages.dev',
+  site: process.env.SITE_URL || 'https://little-yard.ru',
   build: {
     inlineStylesheets: 'auto',
   },

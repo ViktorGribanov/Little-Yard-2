@@ -60,6 +60,12 @@
         }
 
         window.addEventListener('storage', function (event) {
+          // Основной путь: окно авторизации записало готовую сессию Decap.
+          // Достаточно перезагрузиться — CMS поднимет вход из хранилища сама.
+          if (event.key === 'decap-cms-user' && event.newValue) {
+            window.location.reload();
+            return;
+          }
           if (event.key !== KEY || !event.newValue) return;
           try {
             localStorage.removeItem(KEY);

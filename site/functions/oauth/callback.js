@@ -33,6 +33,23 @@ export async function onRequestGet({ request, env }) {
   const successMessage = JSON.stringify(`authorization:github:success:${payload}`);
   const stored = JSON.stringify({ token, ts: Date.now() });
 
+  // Готовая сессия для Decap. Админка хранит вход в localStorage под ключом
+  // decap-cms-user (см. класс Ok в бандле), поэтому пишем туда напрямую: это
+  // не зависит от обмена сообщениями между окнами, который ломается, когда
+  // окно теряет родителя после перехода через GitHub.
+  let profile = {};
+  if (token) {
+    const userResponse = await fetch('https://api.github.com/user', {
+      headers: {
+        Authorization: `Bearer ${token}`,
+        Accept: 'application/vnd.github+json',
+        'User-Agent': 'little-yard-admin',
+      },
+    }).catch(() => null);
+    if (userResponse?.ok) profile = await userResponse.json().catch(() => ({}));
+  }
+  const session = JSON.stringify({ ...profile, token, backendName: 'github' });
+
   const diagnostic = token
     ? `Токен получен (${token.length} символов)`
     : `Токен не получен. GitHub ответил: ${data.error || 'без ошибки'} ${data.error_description || ''}`.trim();
@@ -49,9 +66,12 @@ export async function onRequestGet({ request, env }) {
     var token = ${JSON.stringify(token)};
     var success = ${successMessage};
 
-    // Канал 1: общее хранилище домена — работает, даже если окна потеряли связь.
+    // Канал 1: готовая сессия Decap — самый надёжный путь.
     try {
-      if (token) localStorage.setItem('little-yard-oauth', ${stored});
+      if (token) {
+        localStorage.setItem('decap-cms-user', ${JSON.stringify(session)});
+        localStorage.setItem('little-yard-oauth', ${stored});
+      }
     } catch (e) {}
 
     function closeSelf() {

@@ -1,52 +1,36 @@
 {
-  "bookings": [
-    {
-      "house": "house-3",
-      "checkout": "2026-11-22",
-      "name": "Виктор",
-      "checkin": "2026-11-16",
-      "phone": "+79608867040",
-      "status": "confirmed",
-      "telegramStatus": "отправлено",
-      "source": "site",
-      "id": "LY-20261113-63101",
-      "createdAt": "2026-11-13T20:18:30.713Z",
-      "guests": null,
-      "pet": true,
-      "managerNote": "",
-      "comment": ""
-    },
-    {
-      "id": "LY-20261128-86801",
-      "house": "house-3",
-      "checkin": "2026-12-18",
-      "checkout": "2026-12-30",
-      "name": "Alex",
-      "phone": "+7 (777) 777-77-77",
-      "comment": "Привет",
-      "pet": true,
-      "guests": null,
-      "status": "new",
-      "source": "site",
-      "createdAt": "2026-11-28T10:13:39.751Z",
-      "managerNote": "",
-      "telegramStatus": "отправлено"
-    },
-    {
-      "id": "LY-20261208-20501",
-      "house": "house-2",
-      "checkin": "2027-02-10",
-      "checkout": "2027-02-12",
-      "name": "Проверка домена",
-      "phone": "+7 900 555-11-22",
-      "comment": "Тестовая заявка после переезда на little-yard.ru",
-      "pet": false,
-      "guests": null,
-      "status": "new",
-      "source": "site",
-      "createdAt": "2026-12-08T05:57:41.051Z",
-      "managerNote": "",
-      "telegramStatus": "отправлено"
-    }
-  ]
+    "bookings":  [
+                     {
+                         "house":  "house-3",
+                         "checkout":  "2026-11-22",
+                         "name":  "Виктор",
+                         "checkin":  "2026-11-16",
+                         "phone":  "+79608867040",
+                         "status":  "confirmed",
+                         "telegramStatus":  "отправлено",
+                         "source":  "site",
+                         "id":  "LY-20261113-63101",
+                         "createdAt":  "2026-11-13T20:18:30.713Z",
+                         "guests":  null,
+                         "pet":  true,
+                         "managerNote":  "",
+                         "comment":  ""
+                     },
+                     {
+                         "id":  "LY-20261128-86801",
+                         "house":  "house-3",
+                         "checkin":  "2026-12-18",
+                         "checkout":  "2026-12-30",
+                         "name":  "Alex",
+                         "phone":  "+7 (777) 777-77-77",
+                         "comment":  "Привет",
+                         "pet":  true,
+                         "guests":  null,
+                         "status":  "new",
+                         "source":  "site",
+                         "createdAt":  "2026-11-28T10:13:39.751Z",
+                         "managerNote":  "",
+                         "telegramStatus":  "отправлено"
+                     }
+                 ]
 }

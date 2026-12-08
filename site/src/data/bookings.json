@@ -31,6 +31,22 @@
       "createdAt": "2026-11-28T10:13:39.751Z",
       "managerNote": "",
       "telegramStatus": "отправлено"
+    },
+    {
+      "id": "LY-20261208-20501",
+      "house": "house-2",
+      "checkin": "2027-02-10",
+      "checkout": "2027-02-12",
+      "name": "Проверка домена",
+      "phone": "+7 900 555-11-22",
+      "comment": "Тестовая заявка после переезда на little-yard.ru",
+      "pet": false,
+      "guests": null,
+      "status": "new",
+      "source": "site",
+      "createdAt": "2026-12-08T05:57:41.051Z",
+      "managerNote": "",
+      "telegramStatus": "отправлено"
     }
   ]
 }

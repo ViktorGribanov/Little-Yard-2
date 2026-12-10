@@ -233,17 +233,17 @@ const weekdayPrice = (value) =>
               {map.routeCta}<svg class="icon"><use href="#icon-arrow-right" /></svg>
             </a>
           </div>
-
-          <ul class="nearby-list">
-            {map.nearby.map((item) => (
-              <li>
-                <b><svg class="icon"><use href={`#${item.icon}`} /></svg>{item.title}</b>
-                <small>{item.time}</small>
-              </li>
-            ))}
-          </ul>
         </div>
       </div>
+
+      <ul class="nearby-list">
+        {map.nearby.map((item) => (
+          <li>
+            <b><svg class="icon"><use href={`#${item.icon}`} /></svg>{item.title}</b>
+            <small>{item.time}</small>
+          </li>
+        ))}
+      </ul>
     </div>
   </section>
 

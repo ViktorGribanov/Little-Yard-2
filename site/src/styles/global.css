@@ -205,7 +205,7 @@
   }
   .hero-copy{ position:absolute; left:0; right:0; bottom:clamp(2rem,4.5vw,3.6rem); color:#fff;
     display:flex; align-items:flex-end; justify-content:space-between; gap:clamp(1.5rem,4vw,3rem); }
-  .hero-text{ max-width:46ch; }
+  .hero-text{ max-width:none; }
   .hero h1{
     font-size:clamp(2.4rem, 5vw, 4.6rem);
     font-weight:300; letter-spacing:-.02em; line-height:1.05;

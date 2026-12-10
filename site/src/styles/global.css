@@ -65,7 +65,7 @@
   img{ max-width:100%; display:block; }
   [hidden]{ display:none!important; }
   a{ color:inherit; }
-  h1,h2,h3,h4{ font-weight:400; margin:0; text-wrap:balance; }
+  h1,h2,h3,h4{ font-weight:400; margin:0; text-wrap:balance; line-height:1.12; }
   p{ margin:0; }
   button{ font-family:inherit; }
 
@@ -85,7 +85,7 @@
     font-size:.8rem; letter-spacing:.08em; text-transform:uppercase;
     color:var(--accent); margin-block-end:.9em;
   }
-  .icon{ width:1em; height:1em; fill:currentColor; stroke:none; flex:none; }
+  .icon{ width:1.08em; height:1.08em; fill:currentColor; stroke:currentColor; stroke-width:14; stroke-linejoin:round; paint-order:stroke; flex:none; }
   .icon-lg{ width:1.6rem; height:1.6rem; }
 
   h2.title{
@@ -120,8 +120,8 @@
 
   .card{
     background:var(--surface);
-    border:1px solid var(--line);
-    border-radius:8px;
+    border:0;
+    border-radius:10px;
   }
 
   /* ---------- header ---------- */
@@ -145,11 +145,11 @@
   }
   header[data-header]:not(.scrolled) .header-row{
     margin-block-start:clamp(.7rem,2vw,1.3rem);
-    background:rgba(20,14,8,.55); backdrop-filter:blur(10px);
+    background:rgba(20,14,8,.28); backdrop-filter:blur(12px);
     border-radius:999px; padding:1rem 1.5rem;
     box-shadow:0 14px 34px -18px rgba(0,0,0,.45);
   }
-  .brand{ font-size:1.25rem; letter-spacing:.01em; font-weight:500; white-space:nowrap; }
+  .brand{ font-size:1.25rem; letter-spacing:.01em; font-weight:500; white-space:nowrap; text-decoration:none; }
   header[data-header]:not(.scrolled) .brand{ color:#fff; }
   nav.primary-nav{ display:flex; gap:clamp(1rem,2vw,2.2rem); flex-wrap:wrap; }
   nav.primary-nav a{
@@ -213,7 +213,7 @@
     font-size:clamp(1.02rem,1.2vw,1.18rem); color:rgba(255,255,255,.92); max-width:46ch; margin-block-start:.8em;
     text-shadow:0 1px 3px rgba(0,0,0,.6), 0 2px 12px rgba(0,0,0,.4);
   }
-  .quick-facts{ display:flex; flex-wrap:wrap; gap:.6rem; margin-block:1.5em; }
+  .quick-facts{ display:flex; flex-wrap:wrap; gap:.6rem; margin-block:1.6em .5em; }
   .chip{
     display:inline-flex; align-items:center; gap:.5em;
     background:rgba(255,255,255,.14); border:1px solid rgba(255,255,255,.4);
@@ -221,7 +221,7 @@
     backdrop-filter:blur(6px);
   }
   .chip .icon{ color:#fff; width:1.1em; height:1.1em; }
-  .hero-actions{ display:flex; gap:1rem; flex-wrap:wrap; margin-block-start:.3em; }
+  .hero-actions{ display:flex; gap:1rem; flex-wrap:wrap; margin-block-start:2.4em; }
   .hero .btn-ghost{ border-color:rgba(255,255,255,.55); color:#fff; }
   .hero .btn-ghost:hover{ background:rgba(255,255,255,.12); border-color:#fff; }
   /* на главном экране кнопки и чипы — единый стиль скругления (как у плавающей шапки) */
@@ -305,8 +305,9 @@
      где есть настоящий курсор, чтобы на тач-устройствах не залипало. */
   @media (hover: hover){
     .house-card:hover{
-      transform:translateY(-3px);
-      box-shadow:0 14px 30px color-mix(in srgb, var(--ink) 13%, transparent);
+      transform:translateY(-4px);
+      box-shadow:0 16px 34px color-mix(in srgb, var(--ink) 12%, transparent);
+      transition:transform .5s cubic-bezier(.22,.61,.36,1), box-shadow .5s ease;
     }
     .house-card:hover .house-photo img{ transform:scale(1.03); }
   }
@@ -353,6 +354,8 @@
   .territory-layout{
     display:grid; grid-template-columns:1.6fr 1fr; gap:1.25rem; align-items:stretch;
   }
+  .territory-layout.is-mirrored{ grid-template-columns:1fr 1.6fr; }
+  .territory-layout.is-mirrored .territory-photo{ order:-1; }
   .territory-text{ display:flex; flex-direction:column; }
   .territory-layout .feature-grid{ margin-block-start:2.5rem; grid-template-columns:repeat(2, 1fr); }
   /* иконка+заголовок первой колонки карточек — вровень с левым краем текста выше, без внутреннего отступа карточки */
@@ -374,9 +377,17 @@
   }
 
   /* ---------- map ---------- */
+  .map-layout{
+    display:grid; grid-template-columns:1.35fr 1fr; gap:clamp(1.5rem,3vw,2.5rem);
+    margin-block-start:2.5rem; align-items:start;
+  }
   .map-wrap{
-    position:relative; border:1px solid var(--line); border-radius:10px; overflow:hidden;
-    background:var(--surface); aspect-ratio: 16/9; margin-block-start:2.5rem;
+    position:relative; border:0; border-radius:10px; overflow:hidden;
+    background:var(--surface); aspect-ratio: 16/9; margin-block-start:0;
+  }
+  .map-side{ display:flex; flex-direction:column; gap:1.5rem; }
+  @media (max-width: 900px){
+    .map-layout{ grid-template-columns:1fr; }
   }
   .map-photo{ width:100%; height:100%; object-fit:cover; display:block; }
   .map-tone{ position:absolute; inset:0; background:linear-gradient(160deg, color-mix(in srgb, var(--accent) 22%, transparent) 0%, color-mix(in srgb, var(--surface) 55%, transparent) 55%, color-mix(in srgb, var(--accent-2) 20%, transparent) 100%); mix-blend-mode:multiply; pointer-events:none; }
@@ -498,7 +509,7 @@
   .footer-legal{ display:flex; flex-wrap:wrap; gap:.4rem 1.3rem; }
   .legal-link{
     background:none; border:none; padding:0; margin:0; font:inherit; font-size:.84rem; color:var(--ink-soft);
-    text-decoration:underline; text-underline-offset:3px; cursor:pointer;
+    text-decoration:none; cursor:pointer;
   }
   .legal-link:hover{ color:var(--accent); }
 
@@ -612,3 +623,40 @@
   .calendar-house{ color:var(--accent); }
   .house-card{ cursor:pointer; }
   .house-card .house-cta{ cursor:pointer; }
+
+  /* ---------- интро и будни: текстовые блоки по центру ---------- */
+  .intro-centered{ text-align:center; max-width:52rem; margin-inline:auto; }
+  .intro-centered .title{ margin-inline:auto; }
+  .intro-centered .lede{ margin-inline:auto; }
+  .weekday-centered{ text-align:center; max-width:54rem; margin-inline:auto; }
+  .weekday-centered .stat-row{ justify-content:center; }
+  .weekday-centered .weekday-points{ display:flex; flex-wrap:wrap; gap:.6rem; justify-content:center; margin-block-start:1.6em; }
+  .weekday-points li{ display:inline-flex; align-items:center; gap:.5em; color:var(--ink-soft); font-size:.95rem; }
+
+  /* ---------- селект: своя стрелка с отступом, а не прибитая системная ---------- */
+  .field select{
+    appearance:none; -webkit-appearance:none;
+    padding-right:2.6em;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 256 256'%3E%3Cpath fill='%236B6153' d='M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z'/%3E%3C/svg%3E");
+    background-repeat:no-repeat;
+    background-position:right 1em center;
+    background-size:14px;
+  }
+
+  /* ---------- зеркальная секция: фото на всю высоту ---------- */
+  .territory-layout.is-mirrored .territory-photo{ margin:0; }
+  .territory-layout.is-mirrored .territory-photo img{
+    width:100%; height:100%; object-fit:cover; border-radius:10px; display:block;
+  }
+
+  /* ---------- блок домов: ссылка на схему в правом верхнем углу ---------- */
+  .section-head{
+    display:flex; align-items:flex-end; justify-content:space-between; gap:1.5rem; flex-wrap:wrap;
+  }
+  .section-head .to-map{
+    display:inline-flex; align-items:center; gap:.5em;
+    font-size:.92rem; color:var(--ink-soft); text-decoration:none;
+    border-bottom:1px solid color-mix(in srgb, var(--ink-soft) 35%, transparent);
+    padding-bottom:2px; white-space:nowrap;
+  }
+  .section-head .to-map:hover{ color:var(--accent); border-color:var(--accent); }

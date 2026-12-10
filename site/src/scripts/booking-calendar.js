@@ -15,7 +15,7 @@
     var form = document.getElementById("contactForm");
     var formStatus = document.getElementById("formStatus");
 
-    if(!housesIsland || !monthsEl || !houseSel) return;
+    if(!housesIsland || !houseSel) return;
 
     var HOUSES = JSON.parse(housesIsland.textContent || "[]");
 
@@ -146,7 +146,8 @@
       if(houseLabel) houseLabel.textContent = " · " + house.name;
 
       var availability = availabilityFor(house.slug);
-      monthsEl.innerHTML = "";
+      if(!monthsEl) return;
+    monthsEl.innerHTML = "";
       monthsEl.appendChild(buildMonth(cursor, availability));
       var next = new Date(cursor.getFullYear(), cursor.getMonth() + 1, 1);
       monthsEl.appendChild(buildMonth(next, availability));
@@ -192,7 +193,7 @@
       render();
     }
 
-    monthsEl.addEventListener("click", function(e){
+    if(monthsEl) monthsEl.addEventListener("click", function(e){
       var btn = e.target.closest(".cal-day");
       if(!btn || btn.disabled || !btn.dataset.date) return;
       choose(btn.dataset.date);

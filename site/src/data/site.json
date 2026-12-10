@@ -58,7 +58,7 @@
     "phone": "+7 (000) 000-00-00",
     "phoneHref": "tel:+70000000000",
     "email": "hello@little-yard.example",
-    "address": "Адрес уточняется",
+    "address": "Адрес пришлём при подтверждении брони",
     "mapUrl": "https://yandex.ru/maps/?rtext=%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0~Little%20Yard&rtt=auto",
     "socials": [
       {

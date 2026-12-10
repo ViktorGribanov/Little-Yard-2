@@ -84,36 +84,22 @@ const weekdayPrice = (value) =>
 
   <!-- =================== ИНТРО =================== -->
   <section class="band" aria-label="О месте">
-    <div class="wrap intro-grid">
-      <div>
-        <h2 class="title">{intro.title}</h2>
-        <p class="lede reveal" data-reveal>{intro.lede}</p>
-      </div>
-      <div class="intro-mosaic reveal" data-reveal aria-label="Четыре дома на участке">
-        {bookable.map((house) => (
-          <div class="m-item">
-            <img
-          src={house.photo}
-          srcset={`${house.photo.replace('.webp', '-360.webp')} 360w, ${house.photo} 720w`}
-          sizes="(max-width: 700px) 92vw, 340px"
-          alt={house.name}
-          loading="lazy"
-          decoding="async"
-          width="720"
-          height="720"
-        />
-            <span>{house.name}</span>
-          </div>
-        ))}
-      </div>
+    <div class="wrap intro-centered">
+      <h2 class="title">{intro.title}</h2>
+      <p class="lede reveal" data-reveal>{intro.lede}</p>
     </div>
   </section>
 
   <!-- =================== ДОМА =================== -->
   <section class="band" id="houses" aria-label="Дома">
     <div class="wrap">
-      <h2 class="title">{housesSection.title}</h2>
-      <p class="lede">{housesSection.lede}</p>
+      <div class="section-head">
+        <div>
+          <h2 class="title">{housesSection.title}</h2>
+          <p class="lede">{housesSection.lede}</p>
+        </div>
+        <a class="to-map" href="#route">Как дома стоят на участке<svg class="icon"><use href="#icon-arrow-right" /></svg></a>
+      </div>
 
       <div class="houses-grid" id="housesGrid">
         {bookable.map((house, index) => (
@@ -138,7 +124,6 @@ const weekdayPrice = (value) =>
               </div>
               <div class="house-price">
                 <b>от&nbsp;{fmtRub(weekdayPrice(house.priceWeekend))}&nbsp;/ сутки</b>
-                <small>−30% в будни</small>
               </div>
               <button class="btn btn-ghost house-cta" type="button" data-open-house={index + 1}>
                 Выбрать этот дом
@@ -152,27 +137,19 @@ const weekdayPrice = (value) =>
 
   <!-- =================== БУДНИ / УДАЛЁНКА =================== -->
   <section class="band" id="weekdays" aria-label="Будни и удалённая работа">
-    <div class="wrap weekday-grid">
-      <div>
-        <h2 class="title">{weekdays.title}</h2>
-        <p class="lede reveal" data-reveal>{weekdays.lede}</p>
-        <div class="stat-row reveal" data-reveal>
-          {weekdays.stats.map((stat) => (
-            <div class="stat"><b>{stat.value}</b><span>{stat.label}</span></div>
-          ))}
-        </div>
+    <div class="wrap weekday-centered">
+      <h2 class="title">{weekdays.title}</h2>
+      <p class="lede reveal" data-reveal>{weekdays.lede}</p>
+      <div class="stat-row reveal" data-reveal>
+        {weekdays.stats.map((stat) => (
+          <div class="stat"><b>{stat.value}</b><span>{stat.label}</span></div>
+        ))}
       </div>
-      <div class="card weekday-card reveal" data-reveal>
-        <h3 style="font-size:1.05rem;font-weight:500;margin-bottom:.9em">{weekdays.card.title}</h3>
-        <ul>
-          {weekdays.card.items.map((item) => (
-            <li>
-              <svg class="icon icon-lg"><use href={`#${item.icon}`} /></svg>
-              <span>{item.text}</span>
-            </li>
-          ))}
-        </ul>
-      </div>
+      <ul class="weekday-points reveal" data-reveal>
+        {weekdays.card.items.map((item) => (
+          <li><svg class="icon"><use href={`#${item.icon}`} /></svg>{item.text}</li>
+        ))}
+      </ul>
     </div>
   </section>
 
@@ -203,7 +180,7 @@ const weekdayPrice = (value) =>
   <!-- =================== ДЕТИ И ПИТОМЦЫ =================== -->
   <section class="band" aria-label="Дети и питомцы">
     <div class="wrap">
-      <div class="territory-layout">
+      <div class="territory-layout is-mirrored">
         <div class="territory-text">
           <h2 class="title">{kids.title}</h2>
           <div class="feature-list">
@@ -229,9 +206,10 @@ const weekdayPrice = (value) =>
       <h2 class="title">{map.title}</h2>
       <p class="lede">{map.lede}</p>
 
-      <div class="map-wrap" id="mapWrap">
+      <div class="map-layout">
+        <div class="map-wrap" id="mapWrap">
         <img class="map-photo" src={map.photo} alt={map.photoAlt} loading="lazy" decoding="async" width="1400" height="787" />
-        <div class="map-tone" aria-hidden="true"></div>
+          <div class="map-tone" aria-hidden="true"></div>
 
         {map.pins.map((pin) => (
           <div class="map-pin-anchor" style={`left:${pin.left}; top:${pin.top}`}>
@@ -241,33 +219,31 @@ const weekdayPrice = (value) =>
             </div>
           </div>
         ))}
-      </div>
-      <div class="map-legend">
-        {map.legend.map((entry) => (
-          <span><span class={`legend-dot${entry.alt ? ' alt' : ''}`}></span>{entry.label}</span>
-        ))}
-      </div>
+        </div>
 
-      <div class="route-card reveal" data-reveal aria-label="Маршрут от Москвы">
-        {map.route.map((row) => (
-          <div class="route-card-row">
-            <svg class="icon icon-lg"><use href={`#${row.icon}`} /></svg>
-            <div><b>{row.value}</b><span>{row.text}</span></div>
+        <div class="map-side">
+          <div class="route-card reveal" data-reveal aria-label="Маршрут от Москвы">
+            {map.route.map((row) => (
+              <div class="route-card-row">
+                <svg class="icon icon-lg"><use href={`#${row.icon}`} /></svg>
+                <div><b>{row.value}</b><span>{row.text}</span></div>
+              </div>
+            ))}
+            <a class="btn btn-ghost route-card-cta" href={site.contacts.mapUrl} target="_blank" rel="noopener">
+              {map.routeCta}<svg class="icon"><use href="#icon-arrow-right" /></svg>
+            </a>
           </div>
-        ))}
-        <a class="btn btn-ghost route-card-cta" href={site.contacts.mapUrl} target="_blank" rel="noopener">
-          {map.routeCta}<svg class="icon"><use href="#icon-arrow-right" /></svg>
-        </a>
-      </div>
 
-      <ul class="nearby-list">
-        {map.nearby.map((item) => (
-          <li>
-            <b><svg class="icon"><use href={`#${item.icon}`} /></svg>{item.title}</b>
-            <small>{item.time}</small>
-          </li>
-        ))}
-      </ul>
+          <ul class="nearby-list">
+            {map.nearby.map((item) => (
+              <li>
+                <b><svg class="icon"><use href={`#${item.icon}`} /></svg>{item.title}</b>
+                <small>{item.time}</small>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -319,20 +295,6 @@ const weekdayPrice = (value) =>
       <h2 class="title">{booking.title}</h2>
       <p class="lede">{booking.lede}</p>
 
-      <div class="card calendar-card" id="bookingCalendar">
-        <div class="calendar-head">
-          <h3 style="font-size:1.05rem;font-weight:500;margin:0">Календарь занятости<span id="calendarHouse" class="calendar-house"></span></h3>
-          <div class="calendar-legend">
-            <span><i class="cal-dot cal-free"></i>свободно</span>
-            <span><i class="cal-dot cal-pending"></i>заявка</span>
-            <span><i class="cal-dot cal-booked"></i>занято</span>
-          </div>
-        </div>
-        <div class="calendar-months" id="calendarMonths"></div>
-        <p class="form-note" id="calendarHint" role="status">
-          Выберите даты в календаре или в полях ниже — стоимость пересчитается сама.
-        </p>
-      </div>
       <div class="booking-grid">
         <div class="card booking-calc" id="bookingCalc">
           <h3 style="font-size:1.05rem;font-weight:500;margin:0 0 1.1em">{booking.calcTitle}</h3>

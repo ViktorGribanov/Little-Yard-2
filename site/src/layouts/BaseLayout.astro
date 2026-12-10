@@ -15,7 +15,7 @@ const lodging = {
   description: site.seo.description,
   url: canonical.href,
   image: new URL(site.seo.ogImage, Astro.site).href,
-  priceRange: 'уточняется',
+  priceRange: 'от 5250 RUB',
   amenityFeature: [
     { '@type': 'LocationFeatureSpecification', name: 'Оптоволоконный интернет', value: true },
     { '@type': 'LocationFeatureSpecification', name: 'Парковка 3 места у каждого дома', value: true },
@@ -147,7 +147,7 @@ const { brand, nav, headerCta, contacts, footer } = site;
           </div>
         </div>
         <div class="footer-bottom">
-          <span>{footer.copyright} Прототип Phase&nbsp;1 — визуальный макет для согласования. Концепция «Тихий дом».</span>
+          <span>{footer.copyright} Хозяин на связи лично.</span>
           <nav class="footer-legal" aria-label="Юридическая информация">
             {footer.legal.map((doc) => (
               <button type="button" class="legal-link" data-legal={doc.id}>{doc.label}</button>

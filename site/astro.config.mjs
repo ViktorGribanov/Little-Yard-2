@@ -104,8 +104,63 @@ function bookingDevApi() {
   };
 }
 
+
+// Типограф: привязывает короткие предлоги и союзы к следующему слову
+// неразрывным пробелом, чтобы «А» и «в» не висели в конце строки.
+function typograph() {
+  return {
+    name: 'typograph',
+    hooks: {
+      'astro:build:done': async ({ dir, logger }) => {
+        const { readdir, readFile, writeFile } = await import('node:fs/promises');
+        const { fileURLToPath } = await import('node:url');
+        const { join } = await import('node:path');
+
+        const SHORT = /(^|[\s(«"„])(в|во|на|и|с|со|к|ко|у|о|об|обо|от|до|по|за|из|а|но|не|ни|же|ли|бы|что|как|при|для|или|то|при|над|под|без|через|между)(\s+)/gi;
+        const UNITS = /(\d)\s+(₽|м²|км|мин|ч|Гбит\/с|м2|м)(\s|$|[.,;:!?)])/g;
+
+        async function walk(path) {
+          const entries = await readdir(path, { withFileTypes: true });
+          const files = [];
+          for (const entry of entries) {
+            const full = join(path, entry.name);
+            if (entry.isDirectory()) files.push(...(await walk(full)));
+            else if (entry.name.endsWith('.html')) files.push(full);
+          }
+          return files;
+        }
+
+        let changed = 0;
+        for (const file of await walk(fileURLToPath(dir))) {
+          let html = await readFile(file, 'utf8');
+          const protectedBlocks = [];
+          html = html.replace(/<(script|style)[\s\S]*?<\/\1>/gi, (m) => {
+            protectedBlocks.push(m);
+            return `\u0000${protectedBlocks.length - 1}\u0000`;
+          });
+
+          const parts = html.split(/(<[^>]+>)/);
+          for (let i = 0; i < parts.length; i++) {
+            if (parts[i].startsWith('<')) continue;
+            parts[i] = parts[i].replace(SHORT, '$1$2\u00A0').replace(UNITS, '$1\u00A0$2$3');
+          }
+          let result = parts.join('');
+          result = result.replace(/\u0000(\d+)\u0000/g, (_, idx) => protectedBlocks[Number(idx)]);
+
+          if (result !== html) {
+            await writeFile(file, result, 'utf8');
+            changed++;
+          }
+        }
+        logger.info(`типограф: обработано файлов — ${changed}`);
+      },
+    },
+  };
+}
+
 export default defineConfig({
   site: process.env.SITE_URL || 'https://little-yard.ru',
+  integrations: [typograph()],
   build: {
     inlineStylesheets: 'auto',
   },

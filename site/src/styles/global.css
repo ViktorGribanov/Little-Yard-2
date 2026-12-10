@@ -699,6 +699,6 @@
   .map-side .route-card{ align-content:space-between; }
 
   @media (max-width: 900px){
-    .hero-copy{ flex-direction:column; align-items:flex-start; }
-    .hero-actions{ justify-content:flex-start; margin-block-start:1.6em; }
+    .hero-copy{ flex-direction:column; align-items:flex-start; justify-content:flex-start; }
+    .hero-actions{ justify-content:flex-start; margin-block-start:1.4em; }
   }

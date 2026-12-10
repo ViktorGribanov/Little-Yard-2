@@ -679,3 +679,17 @@
     padding-block-start:clamp(1.2rem,2.5vw,1.8rem);
   }
   .map-layout + .nearby-list li{ flex:0 1 auto; }
+
+  /* Карточки домов получают класс .reveal от скрипта анимации, и его правило
+     перебивало переход трансформации — из-за этого ховер «прыгал».
+     Задаём переход на карточке с большей специфичностью. */
+  html.js-anim .house-card.reveal{
+    transition:
+      transform .6s cubic-bezier(.22,.61,.36,1),
+      box-shadow .6s cubic-bezier(.22,.61,.36,1),
+      opacity 1000ms cubic-bezier(.165,.84,.44,1),
+      filter 1000ms cubic-bezier(.165,.84,.44,1);
+  }
+
+  /* Плашка маршрута: текст сверху, кнопка снизу, без пустоты в середине */
+  .map-side .route-card{ align-content:space-between; }

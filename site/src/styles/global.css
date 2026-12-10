@@ -221,7 +221,7 @@
     backdrop-filter:blur(6px);
   }
   .chip .icon{ color:#fff; width:1.1em; height:1.1em; }
-  .hero-actions{ display:flex; gap:1rem; flex-wrap:wrap; margin-block-start:2.4em; }
+  .hero-actions{ display:flex; gap:1rem; flex-wrap:wrap; margin-block-start:2.4em; max-width:46ch; justify-content:space-between; align-items:center; }
   .hero .btn-ghost{ border-color:rgba(255,255,255,.55); color:#fff; }
   .hero .btn-ghost:hover{ background:rgba(255,255,255,.12); border-color:#fff; }
   /* на главном экране кнопки и чипы — единый стиль скругления (как у плавающей шапки) */
@@ -378,13 +378,14 @@
 
   /* ---------- map ---------- */
   .map-layout{
-    display:grid; grid-template-columns:1.35fr 1fr; gap:clamp(1.5rem,3vw,2.5rem);
-    margin-block-start:2.5rem; align-items:start;
+    display:grid; grid-template-columns:1.5fr 1fr; gap:clamp(1.5rem,3vw,2.5rem);
+    margin-block-start:2.5rem; align-items:stretch;
   }
   .map-wrap{
     position:relative; border:0; border-radius:10px; overflow:hidden;
-    background:var(--surface); aspect-ratio: 16/9; margin-block-start:0;
+    background:var(--surface); aspect-ratio: auto; margin-block-start:0; height:100%; min-height:22rem;
   }
+  .map-wrap .map-photo{ width:100%; height:100%; object-fit:cover; object-position:center; }
   .map-side{ display:flex; flex-direction:column; gap:1.5rem; }
   @media (max-width: 900px){
     .map-layout{ grid-template-columns:1fr; }
@@ -429,7 +430,7 @@
   .rules-list .icon{ color:var(--accent); margin-block-start:.2em; }
 
   /* ---------- faq ---------- */
-  .faq-list{ max-width:70ch; margin-block-start:2rem; display:grid; gap:.75rem; }
+  .faq-list{ margin-block-start:2rem; display:grid; gap:.75rem 2.5rem; grid-template-columns:repeat(2, minmax(0,1fr)); align-items:start; }
   details.faq-item{
     border:1px solid var(--line); border-radius:8px; padding:0; background:var(--surface);
     transition:border-color .25s ease, background-color .25s ease;
@@ -660,3 +661,8 @@
     padding-bottom:2px; white-space:nowrap;
   }
   .section-head .to-map:hover{ color:var(--accent); border-color:var(--accent); }
+
+  @media (max-width: 900px){
+    .faq-list{ grid-template-columns:1fr; }
+    .hero-actions{ max-width:none; }
+  }

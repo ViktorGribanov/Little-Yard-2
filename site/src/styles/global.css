@@ -203,14 +203,17 @@
       linear-gradient(to top, rgba(20,14,8,.78) 0%, rgba(20,14,8,.16) 42%, transparent 62%),
       linear-gradient(to bottom, rgba(20,14,8,.5) 0%, transparent 26%);
   }
-  .hero-copy{ position:absolute; left:0; right:0; bottom:clamp(1.6rem,4vw,3.2rem); color:#fff; }
+  .hero-copy{ position:absolute; left:0; right:0; bottom:clamp(2rem,4.5vw,3.6rem); color:#fff;
+    display:flex; align-items:flex-end; justify-content:space-between; gap:clamp(1.5rem,4vw,3rem); }
+  .hero-text{ max-width:46ch; }
   .hero h1{
     font-size:clamp(2.4rem, 5vw, 4.6rem);
     font-weight:300; letter-spacing:-.02em; line-height:1.05;
     text-shadow:0 1px 3px rgba(0,0,0,.55), 0 4px 18px rgba(0,0,0,.35);
   }
   .hero-desc{
-    font-size:clamp(1.02rem,1.2vw,1.18rem); color:rgba(255,255,255,.92); max-width:46ch; margin-block-start:.8em;
+    font-size:clamp(1.02rem,1.2vw,1.18rem); color:rgba(255,255,255,.92); max-width:46ch; margin-block-start:.9em;
+    line-height:1.7;
     text-shadow:0 1px 3px rgba(0,0,0,.6), 0 2px 12px rgba(0,0,0,.4);
   }
   .quick-facts{ display:flex; flex-wrap:wrap; gap:.6rem; margin-block:1.6em .5em; }
@@ -221,7 +224,8 @@
     backdrop-filter:blur(6px);
   }
   .chip .icon{ color:#fff; width:1.1em; height:1.1em; }
-  .hero-actions{ display:flex; gap:1rem; flex-wrap:wrap; margin-block-start:2.4em; max-width:46ch; justify-content:space-between; align-items:center; }
+  .hero-actions{ display:flex; gap:.9rem; flex-wrap:wrap; margin:0 0 .2em; flex:0 0 auto;
+    justify-content:flex-end; align-items:center; }
   .hero .btn-ghost{ border-color:rgba(255,255,255,.55); color:#fff; }
   .hero .btn-ghost:hover{ background:rgba(255,255,255,.12); border-color:#fff; }
   /* на главном экране кнопки и чипы — единый стиль скругления (как у плавающей шапки) */
@@ -693,3 +697,8 @@
 
   /* Плашка маршрута: текст сверху, кнопка снизу, без пустоты в середине */
   .map-side .route-card{ align-content:space-between; }
+
+  @media (max-width: 900px){
+    .hero-copy{ flex-direction:column; align-items:flex-start; }
+    .hero-actions{ justify-content:flex-start; margin-block-start:1.6em; }
+  }

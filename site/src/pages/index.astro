@@ -62,15 +62,17 @@ const weekdayPrice = (value) =>
       />
       <div class="hero-scrim" aria-hidden="true"></div>
       <div class="wrap hero-copy">
-        <h1>{hero.headline}</h1>
-        <p class="hero-desc">{hero.description}</p>
-        <div class="quick-facts">
-          {hero.facts.map((fact) => (
-            <span class="chip">
-              <svg class="icon"><use href={`#${fact.icon}`} /></svg>
-              {fact.label}
-            </span>
-          ))}
+        <div class="hero-text">
+          <h1>{hero.headline}</h1>
+          <p class="hero-desc">{hero.description}</p>
+          <div class="quick-facts">
+            {hero.facts.map((fact) => (
+              <span class="chip">
+                <svg class="icon"><use href={`#${fact.icon}`} /></svg>
+                {fact.label}
+              </span>
+            ))}
+          </div>
         </div>
         <div class="hero-actions">
           <a class="btn btn-primary" href={hero.primaryCta.href}>

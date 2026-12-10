@@ -299,15 +299,15 @@
     grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
   }
   .house-card{ overflow:hidden; display:flex; flex-direction:column;
-    transition:transform .35s cubic-bezier(.165,.84,.44,1), box-shadow .35s ease, border-color .35s ease; }
-  .house-photo img{ transition:transform .5s cubic-bezier(.165,.84,.44,1); }
+    transition:transform .6s cubic-bezier(.22,.61,.36,1), box-shadow .6s cubic-bezier(.22,.61,.36,1),
+               border-color .4s ease; will-change:transform; }
+  .house-photo img{ transition:transform .8s cubic-bezier(.22,.61,.36,1); }
   /* Карточка целиком — кликабельная: подъём и лёгкий зум фото. Только там,
      где есть настоящий курсор, чтобы на тач-устройствах не залипало. */
   @media (hover: hover){
     .house-card:hover{
       transform:translateY(-4px);
       box-shadow:0 16px 34px color-mix(in srgb, var(--ink) 12%, transparent);
-      transition:transform .5s cubic-bezier(.22,.61,.36,1), box-shadow .5s ease;
     }
     .house-card:hover .house-photo img{ transform:scale(1.03); }
   }
@@ -379,8 +379,10 @@
   /* ---------- map ---------- */
   .map-layout{
     display:grid; grid-template-columns:1fr 1fr; gap:clamp(1.5rem,3vw,2.5rem);
-    margin-block-start:2.5rem; align-items:start;
+    margin-block-start:2.5rem; align-items:stretch;
   }
+  .map-side{ display:flex; flex-direction:column; }
+  .map-side .route-card{ height:100%; margin-block-start:0; }
   .map-wrap{
     position:relative; border:0; border-radius:10px; overflow:hidden;
     background:var(--surface); aspect-ratio: 16/9; margin-block-start:0;
@@ -406,7 +408,8 @@
   .legend-dot.alt{ background:var(--accent-2); }
 
   /* ---------- nearby ---------- */
-  .route-card{ border:1px solid var(--line); border-radius:8px; background:var(--surface); padding:clamp(1.3rem,2.5vw,1.8rem) clamp(1.4rem,3vw,2rem); margin-block-start:1.6rem; display:flex; flex-wrap:wrap; align-items:center; gap:1.4rem 2.2rem; }
+  .route-card{ border:1px solid var(--line); border-radius:8px; background:var(--surface); padding:clamp(1.3rem,2.5vw,1.8rem) clamp(1.4rem,3vw,2rem); margin-block-start:1.6rem; display:grid; grid-template-columns:1fr 1fr; align-content:start; gap:1.6rem 2.2rem; }
+  .route-card-cta{ grid-column:1 / -1; justify-self:start; align-self:end; }
   .route-card-row{ display:flex; align-items:flex-start; gap:.8em; flex:1 1 220px; min-width:200px; }
   .route-card-row .icon{ color:var(--accent); flex-shrink:0; margin-block-start:.1em; }
   .route-card-row b{ display:block; font-size:1.05rem; font-weight:500; }
@@ -589,6 +592,7 @@
   .dialog-amenities .icon{ color:var(--accent-2); }
   .dialog-pet{ font-size:.92rem; padding:.9em 1.1em; border-radius:8px; background:var(--surface); border:1px solid var(--line); }
   .dialog-foot{ display:flex; justify-content:space-between; align-items:center; gap:1rem; flex-wrap:wrap; padding-block-start:.5rem; border-top:1px solid var(--line); }
+  .dialog-foot .form-note{ display:block; margin-block-start:.35em; }
 
   .skip-link{ position:fixed; left:-999px; top:1rem; z-index:100; background:var(--accent); color:var(--accent-ink); padding:.7em 1.2em; border-radius:7px; }
   .skip-link:focus{ left:1rem; }
@@ -666,13 +670,12 @@
     .hero-actions{ max-width:none; }
   }
 
-  /* «что рядом» — полосой под картой, в четыре колонки */
+  /* «что рядом» — полосой под картой, промежутки равные */
   .map-layout + .nearby-list{
+    display:flex; flex-wrap:wrap; justify-content:space-between;
+    gap:1.6rem 2.5rem;
     margin-block-start:clamp(1.5rem,3vw,2.2rem);
     border-top:1px solid var(--line);
     padding-block-start:clamp(1.2rem,2.5vw,1.8rem);
-    grid-template-columns:repeat(4, minmax(0,1fr));
   }
-  @media (max-width: 900px){
-    .map-layout + .nearby-list{ grid-template-columns:repeat(2, minmax(0,1fr)); }
-  }
+  .map-layout + .nearby-list li{ flex:0 1 auto; }
